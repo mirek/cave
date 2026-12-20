@@ -1,5 +1,13 @@
 # @cavelang/store
 
+## 0.41.2
+
+### Patch Changes
+
+- Updated dependencies [6d297b4]
+  - @cavelang/core@0.41.2
+  - @cavelang/canonical@0.41.2
+
 ## 0.41.1
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @cavelang/highlight
 
+## 0.41.2
+
+### Patch Changes
+
+- f63e81f: Update the MCP server and web-tree-sitter runtime, refresh website and release tooling, and update VS Code packaging dependencies.
+- @cavelang/tree-sitter-cave@0.41.2
+
 ## 0.41.1
 
 ### Patch Changes

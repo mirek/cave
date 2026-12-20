@@ -1,5 +1,11 @@
 # @cavelang/shape
 
+## 0.41.2
+
+### Patch Changes
+
+- Align the @cavelang/shape workspace with the CAVE 0.41.2 release identity.
+
 ## 0.41.1
 
 ### Patch Changes

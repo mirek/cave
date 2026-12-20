@@ -1,5 +1,13 @@
 # @cavelang/solver-z3
 
+## 0.41.2
+
+### Patch Changes
+
+- @cavelang/scenario@0.41.2
+  - @cavelang/store@0.41.2
+  - @cavelang/solver@0.41.2
+
 ## 0.41.1
 
 ### Patch Changes
