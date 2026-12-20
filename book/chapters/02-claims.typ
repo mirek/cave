@@ -131,6 +131,30 @@ payload separates attribute from value; a colon inside a `#tag` splits key
 from value (Chapter 4). In both cases the position decides, and the
 disambiguation is one character of lookahead.
 
+Attribute names can have scopes too. Suppose the farm and the roastery
+each give the same lot an identifier:
+
+```cave
+lot/huila-26 HAS
+  farm/id: h26
+  roastery/id: r104
+```
+
+The two identifiers can coexist because the whole name counts. A query
+for `?lot HAS farm/id: ?v` finds `h26`. A query for `?lot HAS id: ?v`
+finds neither identifier.
+
+You can also describe the name itself:
+
+```cave
+farm/id IS property
+farm/id EXTENDS id
+farm/id HAS datatype: string
+```
+
+Here `farm/id` is the subject of three claims. Describing it this way
+doesn't make `id:` match `farm/id:` or enforce a datatype on its values.
+
 == Literals
 
 Sometimes the object is not a name but a piece of exact text. Backticks keep
