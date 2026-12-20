@@ -1,5 +1,11 @@
 # @cavelang/core
 
+## 0.41.2
+
+### Patch Changes
+
+- 6d297b4: Document scoped attribute names and how queries and expectations match them.
+
 ## 0.41.1
 
 ### Patch Changes

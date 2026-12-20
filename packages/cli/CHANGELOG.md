@@ -1,5 +1,20 @@
 # @cavelang/cli
 
+## 0.41.2
+
+### Patch Changes
+
+- f63e81f: Update the MCP server and web-tree-sitter runtime, refresh website and release tooling, and update VS Code packaging dependencies.
+- Updated dependencies [f63e81f]
+- Updated dependencies [6d297b4]
+  - @cavelang/highlight@0.41.2
+  - @cavelang/core@0.41.2
+  - @cavelang/canonical@0.41.2
+  - @cavelang/fusion@0.41.2
+  - @cavelang/parser@0.41.2
+  - @cavelang/query@0.41.2
+  - @cavelang/store@0.41.2
+
 ## 0.41.1
 
 ### Patch Changes
