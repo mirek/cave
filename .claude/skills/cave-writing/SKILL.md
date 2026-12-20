@@ -98,6 +98,11 @@ auth/key HAS expiry: 3600s
 
 The colon binds attribute to value **only in payload position**. Colons never appear inside verbs (§19.1) — that is a rejected design.
 
+Attribute names can include a scope, as in `lot/huila-26 HAS farm/id: h26`.
+Queries and `EXPECTS` match the full attribute name. A claim such as
+`farm/id EXTENDS id` relates two entities. It does not make `farm/id:`
+satisfy an expectation for `id`.
+
 ---
 
 ## 4. Lexical Rules
@@ -912,7 +917,7 @@ literal         = '"' text '"' ;
 code_literal    = "`" text "`" ;
 ```
 
-Disambiguation summary: `@` + space = confidence, `@` + no space = context; `#` always begins a tag, first `:` inside it splits key/value; `:` in payload binds attribute to value; `/` after a number is "per", elsewhere it is entity scope.
+Disambiguation summary: `@` + space = confidence, `@` + no space = context; `#` always begins a tag, first `:` inside it splits key/value; `:` in payload binds attribute to value; `/` after a number means "per". In an entity or attribute name, `/` marks scope.
 
 The repetition in `uppercase_atom` permits a trailing `-`; both `USES` and
 `USES-` have verb-token shape. Prefer names without a trailing hyphen, but
