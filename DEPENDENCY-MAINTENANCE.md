@@ -40,7 +40,7 @@ serializing CI jobs that already have separate runners and caches.
 
 ## Changesets release toolchain
 
-The checkout pairs CLI 3.0.3 with action 2.1.2; action v2 requires CLI v3.
+The checkout pairs CLI 3.2.0 with action 2.2.0; action v2 requires CLI v3.
 The original coupled migration used action 2.1.1. The 3.0.2 patch updates the
 prerelease-exit review message and internal dependencies; its
 [upstream changelog](https://raw.githubusercontent.com/changesets/changesets/main/packages/cli/CHANGELOG.md)
@@ -49,15 +49,15 @@ Earlier migration rehearsals used 3.0.1 and retain their historical scope. The o
 Dependabot proposals (#187 and #189) were closed while compatibility was
 reviewed; their temporary major ignores have now been removed.
 
-The action is pinned to `ae32849d5ba541f9ae29e40e22a623bc13562f51`.
-Its [input definitions](https://github.com/changesets/action/blob/ae32849d5ba541f9ae29e40e22a623bc13562f51/action.yml)
+The action is pinned to `8e7ff653316c02f4d48119ea3c54515d9625d65a`.
+Its [input definitions](https://github.com/changesets/action/blob/8e7ff653316c02f4d48119ea3c54515d9625d65a/action.yml)
 use `version-script`, `publish-script`, `commit-message`, `pr-title` and
 `create-github-releases`. Keep both `create-github-releases` and `push-git-tags`
 false: CAVE's release script owns its single `v<version>` tag. The default token
 input supplies the workflow token; custom tokens belong in `github-token`.
 Version commits use the action's GitHub API path by default.
 
-The [publish implementation](https://github.com/changesets/action/blob/ae32849d5ba541f9ae29e40e22a623bc13562f51/src/run.ts)
+The [publish implementation](https://github.com/changesets/action/blob/8e7ff653316c02f4d48119ea3c54515d9625d65a/src/run.ts)
 reads newline-delimited objects from `CHANGESETS_OUTPUT` with `type: "git-tag"`,
 string `tag`, and string `packageName`, then resolves names against workspace
 versions. No events means `published: false`; missing output warns and falls
@@ -182,13 +182,13 @@ affected workflow or feature until the risk is contained.
 
 ## Vite build and development-server checks
 
-The website uses Vite 8.3.5. Its Node requirement (`^20.19.0 || >=22.12.0`)
-covers CAVE's supported Node majors. The [versioned changelog](https://raw.githubusercontent.com/vitejs/vite/v8.3.5/packages/vite/CHANGELOG.md)
+The website uses Vite 8.4.4. Its Node requirement (`^20.19.0 || >=22.12.0`)
+covers CAVE's supported Node majors. The [8.3.5 changelog](https://raw.githubusercontent.com/vitejs/vite/v8.3.5/packages/vite/CHANGELOG.md)
 includes worker URL, asset URL and preload changes. Keep production verification
 under the `/cave/` subpath with worker/WASM loading and lazy-route recovery;
 a successful root-page build alone does not cover those asset paths.
 
-Vite is pinned exactly to 8.3.5 and is no longer patched. CAVE carried
+Vite is pinned exactly to 8.4.4 and is no longer patched. CAVE carried
 `patches/vite@8.3.0.patch` for two shutdown defects, and 8.3.5 fixes both
 upstream:
 
@@ -263,12 +263,12 @@ Node or editor minimums.
 
 ## Playwright browser-test updates
 
-The website uses `@playwright/test` 1.64.1, with matching `playwright` and
+The website uses `@playwright/test` 1.66.1, with matching `playwright` and
 `playwright-core` packages in the lockfile. The package requires Node 20 or
 newer, covering both supported CAVE majors. The
 [versioned release notes](https://github.com/microsoft/playwright/releases/tag/v1.63.0)
 remove Ubuntu 20.04 support; the browser CI job already uses Ubuntu 24.04.
-This release's Chromium build is 156.0.8078.4 (revision 1248). Install the
+Playwright 1.66.1 uses Chromium 161.0.8219.4 (revision 1260). Install the
 browser matching the lockfile through `pnpm --dir website exec playwright
 install --no-shell chromium`; a previously installed browser is not version evidence.
 For local review, `--no-remove` preserves other Playwright installations' browsers.
@@ -359,6 +359,28 @@ website (149) suites, the packed smoke test, and 20 cold-cache Vite close probes
 suite are left to CI. This is a registry snapshot, not a guarantee against
 unreported vulnerabilities.
 
+## Registry checkpoint — 2026-12-20
+
+The workspace uses MCP server 2.6.0 in both the CLI and MCP package,
+web-tree-sitter 0.27.3 in all three consumers, and the React plugin 6.3.1
+with Vite 8.4.4. The release workflow pairs Changesets CLI 3.2.0 with
+action 2.2.0 and keeps tag creation in the repository publisher.
+
+VSCE 4.1.1 still requests minimatch 10. The workspace overrides only
+`@vscode/vsce@4.1.1>minimatch` to 11.0.19 and removes the expired audit
+exception tracked in [#274](https://github.com/mirek/cave/issues/274).
+VSCE uses the named `minimatch` export for package file selection. Packaging
+and validating the VSIX passed with the override, and `pnpm audit --audit-level=low`
+reported no findings. Recheck the resolved version when upgrading VSCE.
+
+The Node and VS Code declaration baselines and TypeScript compiler remain
+on their supported lines. In both optimized SQL.js 1.17.0 bundles, binding
+a string with a leading BOM, embedded NUL and Unicode preserved its hex bytes
+but reading it back lost the BOM. Keep the patched 1.14.2 runtime.
+The 3,000-variable memory-stress recovery still took substantially longer
+with z3-solver 5.5.0 than with 5.2.0 on Linux x64 under Node 26.15.0.
+Keep 5.2.0 pending the cross-platform recovery checks below.
+
 ## Registry checkpoint — 2026-11-04
 
 One consolidated update (replacing the open Dependabot pull requests) moved every
@@ -435,7 +457,7 @@ separately in `scripts/grammar-toolchain.json`; a runtime update must demonstrat
 that it loads the shipped grammar rather than assume matching version numbers
 are necessary or sufficient. In an isolated 0.27.0 runtime trial, all 22 current
 highlighter tests pass on both supported Node majors with CAVE's unchanged
-grammar WASM. The workspace now uses 0.27.1 across all three consumers (0.27.0 was the trialed version). This
+grammar WASM. The workspace now uses 0.27.3 across all three consumers (0.27.0 was the trialed version). This
 update retains the existing generated grammar and separately verifies compiler,
 browser, editor and installed-package behavior; the isolated trial alone does
 not establish those contracts. The system-review ledger records the completed
